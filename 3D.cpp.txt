@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Source file</title>
+<link rel="stylesheet" type="text/css" href="highlight.css">
+</head>
+<body class="hl">
+<pre class="hl">#<span class="hl kwa">include</span> &quot;Point3D<span class="hl opt">.</span>h&quot;
+#<span class="hl kwa">include</span> <span class="hl opt">&lt;</span>iostream<span class="hl opt">&gt;</span>
+#<span class="hl kwa">include</span> <span class="hl opt">&lt;</span>cmath<span class="hl opt">&gt;</span>
+
+<span class="hl kwa">using</span> namespace std<span class="hl opt">;</span>
+
+<span class="hl opt">//</span> 三维点类构造函数实现（先调用基类构造）
+Point3D<span class="hl opt">::</span>Point3D<span class="hl opt">() :</span> Point2D<span class="hl opt">(),</span> z<span class="hl opt">(</span><span class="hl num">0.0</span><span class="hl opt">) {</span>
+	cout <span class="hl opt">&lt;&lt;</span> &quot;Point3D 默认构造函数：<span class="hl opt">(</span>&quot; <span class="hl opt">&lt;&lt;</span> getX<span class="hl opt">() &lt;&lt;</span> &quot;<span class="hl opt">,</span> &quot; <span class="hl opt">&lt;&lt;</span> getY<span class="hl opt">() &lt;&lt;</span> &quot;<span class="hl opt">,</span> &quot; <span class="hl opt">&lt;&lt;</span> z <span class="hl opt">&lt;&lt;</span> &quot;<span class="hl opt">)</span>&quot; <span class="hl opt">&lt;&lt;</span> endl<span class="hl opt">;</span>
+<span class="hl opt">}</span>
+
+Point3D<span class="hl opt">::</span>Point3D<span class="hl opt">(</span>double x_val<span class="hl opt">,</span> double y_val<span class="hl opt">,</span> double z_val<span class="hl opt">) :</span> Point2D<span class="hl opt">(</span>x_val<span class="hl opt">,</span> y_val<span class="hl opt">),</span> z<span class="hl opt">(</span>z_val<span class="hl opt">) {</span>
+	cout <span class="hl opt">&lt;&lt;</span> &quot;Point3D 带参构造函数：<span class="hl opt">(</span>&quot; <span class="hl opt">&lt;&lt;</span> getX<span class="hl opt">() &lt;&lt;</span> &quot;<span class="hl opt">,</span> &quot; <span class="hl opt">&lt;&lt;</span> getY<span class="hl opt">() &lt;&lt;</span> &quot;<span class="hl opt">,</span> &quot; <span class="hl opt">&lt;&lt;</span> z <span class="hl opt">&lt;&lt;</span> &quot;<span class="hl opt">)</span>&quot; <span class="hl opt">&lt;&lt;</span> endl<span class="hl opt">;</span>
+<span class="hl opt">}</span>
+
+<span class="hl opt">//</span> 析构函数实现（先执行自身，再执行基类析构）
+Point3D<span class="hl opt">::</span>~Point3D<span class="hl opt">() {</span>
+	cout <span class="hl opt">&lt;&lt;</span> &quot;Point3D 析构函数：释放点<span class="hl opt">(</span>&quot; <span class="hl opt">&lt;&lt;</span> getX<span class="hl opt">() &lt;&lt;</span> &quot;<span class="hl opt">,</span> &quot; <span class="hl opt">&lt;&lt;</span> getY<span class="hl opt">() &lt;&lt;</span> &quot;<span class="hl opt">,</span> &quot; <span class="hl opt">&lt;&lt;</span> z <span class="hl opt">&lt;&lt;</span> &quot;<span class="hl opt">)</span>空间&quot; <span class="hl opt">&lt;&lt;</span> endl<span class="hl opt">;</span>
+<span class="hl opt">}</span>
+
+<span class="hl opt">//</span> 三维<span class="hl kwa">move</span>实现
+Point3D<span class="hl opt">&amp;</span> Point3D<span class="hl opt">::</span><span class="hl kwa">move</span><span class="hl opt">(</span>double dx<span class="hl opt">,</span> double dy<span class="hl opt">,</span> double dz<span class="hl opt">) {</span>
+	Point2D<span class="hl opt">::</span><span class="hl kwa">move</span><span class="hl opt">(</span>dx<span class="hl opt">,</span> dy<span class="hl opt">);</span> 
+	z <span class="hl opt">+=</span> dz<span class="hl opt">;</span>
+	return <span class="hl slc">*this;</span>
+<span class="hl opt">}</span>
+
+<span class="hl opt">//</span> 兼容二维<span class="hl kwa">move</span>实现
+Point3D<span class="hl opt">&amp;</span> Point3D<span class="hl opt">::</span><span class="hl kwa">move</span><span class="hl opt">(</span>double dx<span class="hl opt">,</span> double dy<span class="hl opt">) {</span>
+	Point2D<span class="hl opt">::</span><span class="hl kwa">move</span><span class="hl opt">(</span>dx<span class="hl opt">,</span> dy<span class="hl opt">);</span>
+	return <span class="hl slc">*this;</span>
+<span class="hl opt">}</span>
+
+<span class="hl opt">//</span> 重写show：输出三维坐标
+void Point3D<span class="hl opt">::</span>show<span class="hl opt">()</span> const <span class="hl opt">{</span>
+	cout <span class="hl opt">&lt;&lt;</span> &quot;三维点坐标：<span class="hl opt">(</span>&quot; <span class="hl opt">&lt;&lt;</span> getX<span class="hl opt">() &lt;&lt;</span> &quot;<span class="hl opt">,</span> &quot; <span class="hl opt">&lt;&lt;</span> getY<span class="hl opt">() &lt;&lt;</span> &quot;<span class="hl opt">,</span> &quot; <span class="hl opt">&lt;&lt;</span> z <span class="hl opt">&lt;&lt;</span> &quot;<span class="hl opt">)</span>&quot; <span class="hl opt">&lt;&lt;</span> endl<span class="hl opt">;</span>
+<span class="hl opt">}</span>
+
+<span class="hl opt">//</span> 保护接口实现
+double Point3D<span class="hl opt">::</span>getZ<span class="hl opt">()</span> const <span class="hl opt">{</span> return z<span class="hl opt">; }</span>
+void Point3D<span class="hl opt">::</span>setZ<span class="hl opt">(</span>double z_val<span class="hl opt">) {</span> z <span class="hl opt">=</span> z_val<span class="hl opt">; }</span>
+
+<span class="hl opt">//</span> 友元函数实现：计算三维点欧式距离
+double distance<span class="hl opt">(</span>const Point3D<span class="hl opt">&amp;</span> p1<span class="hl opt">,</span> const Point3D<span class="hl opt">&amp;</span> p2<span class="hl opt">) {</span>
+	double dx <span class="hl opt">=</span> p2<span class="hl opt">.</span>getX<span class="hl opt">() -</span> p1<span class="hl opt">.</span>getX<span class="hl opt">();</span>
+	double dy <span class="hl opt">=</span> p2<span class="hl opt">.</span>getY<span class="hl opt">() -</span> p1<span class="hl opt">.</span>getY<span class="hl opt">();</span>
+	double dz <span class="hl opt">=</span> p2<span class="hl opt">.</span>getZ<span class="hl opt">() -</span> p1<span class="hl opt">.</span>getZ<span class="hl opt">();</span>
+	return <span class="hl kwa">sqrt</span><span class="hl opt">(</span>dx <span class="hl slc">* dx + dy * dy + dz * dz);</span>
+<span class="hl opt">}</span>
+</pre>
+</body>
+</html>
+<!--HTML generated by highlight 4.14, http://andre-simon.de/-->

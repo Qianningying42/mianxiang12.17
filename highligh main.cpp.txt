@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Source file</title>
+<link rel="stylesheet" type="text/css" href="highlight.css">
+</head>
+<body class="hl">
+<pre class="hl">#<span class="hl kwa">include</span> &quot;Derived<span class="hl opt">.</span>h&quot;
+
+int main<span class="hl opt">() {</span>
+    <span class="hl opt">// ==========</span> 实验<span class="hl num">1</span>：验证三种继承方式的访问权限 <span class="hl opt">==========</span>
+    cout <span class="hl opt">&lt;&lt;</span> &quot;<span class="hl opt">=====</span> 实验<span class="hl num">1</span>：继承权限测试 <span class="hl opt">=====</span>&quot; <span class="hl opt">&lt;&lt;</span> endl<span class="hl opt">;</span>
+    <span class="hl opt">//</span> <span class="hl num">1</span><span class="hl opt">.</span> 公有继承：类外可访问基类public成员
+    Derived1 d1<span class="hl opt">(</span><span class="hl num">10</span><span class="hl opt">,</span> <span class="hl num">20</span><span class="hl opt">,</span> <span class="hl num">30</span><span class="hl opt">);</span>
+    d1<span class="hl opt">.</span>testAccess<span class="hl opt">();</span>
+    cout <span class="hl opt">&lt;&lt;</span> &quot;Derived1类外访问 a<span class="hl opt">:</span> &quot; <span class="hl opt">&lt;&lt;</span> d1<span class="hl opt">.</span>a <span class="hl opt">&lt;&lt;</span> endl<span class="hl opt">;       //</span> 可访问
+    <span class="hl opt">//</span> cout <span class="hl opt">&lt;&lt;</span> &quot;Derived1类外访问 b：&quot; <span class="hl opt">&lt;&lt;</span> d1<span class="hl opt">.</span>b <span class="hl opt">&lt;&lt;</span> endl<span class="hl opt">;   //</span> 不可访问（protected）
+
+    <span class="hl opt">//</span> <span class="hl num">2</span><span class="hl opt">.</span> 保护继承：类外不可访问基类public
+    Derived2 d2<span class="hl opt">(</span><span class="hl num">100</span><span class="hl opt">,</span> <span class="hl num">200</span><span class="hl opt">,</span> <span class="hl num">300</span><span class="hl opt">);</span>
+    d2<span class="hl opt">.</span>testAccess<span class="hl opt">();</span>
+    <span class="hl opt">//</span> cout <span class="hl opt">&lt;&lt;</span> &quot;Derived2类外访问 a：&quot; <span class="hl opt">&lt;&lt;</span> d2<span class="hl opt">.</span>a <span class="hl opt">&lt;&lt;</span> endl<span class="hl opt">;   //</span> 不可访问（protected）
+
+    <span class="hl opt">//</span> <span class="hl num">3</span><span class="hl opt">.</span> 私有继承：类外不可访问基类任何成员
+    Derived3 d3<span class="hl opt">(</span><span class="hl num">1000</span><span class="hl opt">,</span> <span class="hl num">2000</span><span class="hl opt">,</span> <span class="hl num">3000</span><span class="hl opt">);</span>
+    d3<span class="hl opt">.</span>testAccess<span class="hl opt">();</span>
+    <span class="hl opt">//</span> cout <span class="hl opt">&lt;&lt;</span> &quot;Derived3类外访问 a：&quot; <span class="hl opt">&lt;&lt;</span> d3<span class="hl opt">.</span>a <span class="hl opt">&lt;&lt;</span> endl<span class="hl opt">;   //</span> 不可访问（private）
+
+    <span class="hl opt">// ==========</span> 实验<span class="hl num">2</span>：验证构造<span class="hl opt">/</span>析构调用顺序 <span class="hl opt">==========</span>
+    cout <span class="hl opt">&lt;&lt;</span> &quot;<span class="hl esc">\n</span><span class="hl opt">=====</span> 实验<span class="hl num">2</span>：构造<span class="hl opt">/</span>析构顺序测试 <span class="hl opt">=====</span>&quot; <span class="hl opt">&lt;&lt;</span> endl<span class="hl opt">;</span>
+    cout <span class="hl opt">&lt;&lt;</span> &quot;<span class="hl esc">\n</span>创建Derived1对象 d4：&quot; <span class="hl opt">&lt;&lt;</span> endl<span class="hl opt">;</span>
+    Derived1<span class="hl slc">* d4 = new Derived1(1, 2, 3); // 手动创建对象</span>
+    cout <span class="hl opt">&lt;&lt;</span> &quot;<span class="hl esc">\n</span>销毁Derived1对象 d4：&quot; <span class="hl opt">&lt;&lt;</span> endl<span class="hl opt">;</span>
+    <span class="hl kwa">delete</span> d4<span class="hl opt">; //</span> 手动销毁对象
+
+    <span class="hl opt">// ==========</span> 实验<span class="hl num">3</span>：验证静态成员（对象计数） <span class="hl opt">==========</span>
+    cout <span class="hl opt">&lt;&lt;</span> &quot;<span class="hl esc">\n</span><span class="hl opt">=====</span> 实验<span class="hl num">3</span>：静态成员<span class="hl kwa">count</span>测试 <span class="hl opt">=====</span>&quot; <span class="hl opt">&lt;&lt;</span> endl<span class="hl opt">;</span>
+    cout <span class="hl opt">&lt;&lt;</span> &quot;当前Base类对象总数：&quot; <span class="hl opt">&lt;&lt;</span> Base<span class="hl opt">::</span>Manage<span class="hl opt">() &lt;&lt;</span> endl<span class="hl opt">; //</span> 剩余d1<span class="hl opt">/</span>d2<span class="hl opt">/</span>d3
+
+    <span class="hl opt">// ==========</span> 程序结束：自动销毁d1<span class="hl opt">/</span>d2<span class="hl opt">/</span>d3 <span class="hl opt">==========</span>
+    cout <span class="hl opt">&lt;&lt;</span> &quot;<span class="hl esc">\n</span><span class="hl opt">=====</span> 程序结束，自动销毁d1<span class="hl opt">/</span>d2<span class="hl opt">/</span>d3 <span class="hl opt">=====</span>&quot; <span class="hl opt">&lt;&lt;</span> endl<span class="hl opt">;</span>
+    return <span class="hl num">0</span><span class="hl opt">;</span>
+<span class="hl opt">}</span>
+</pre>
+</body>
+</html>
+<!--HTML generated by highlight 4.14, http://andre-simon.de/-->

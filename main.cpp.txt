@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Source file</title>
+<link rel="stylesheet" type="text/css" href="highlight.css">
+</head>
+<body class="hl">
+<pre class="hl">#<span class="hl kwa">include</span> &quot;Point2D<span class="hl opt">.</span>h&quot;
+#<span class="hl kwa">include</span> &quot;Point3D<span class="hl opt">.</span>h&quot;
+#<span class="hl kwa">include</span> <span class="hl opt">&lt;</span>iostream<span class="hl opt">&gt;</span>
+
+<span class="hl kwa">using</span> namespace std<span class="hl opt">;</span>
+
+int main<span class="hl opt">() {</span>
+	cout <span class="hl opt">&lt;&lt;</span> &quot;<span class="hl opt">=====</span> 二维点类测试 <span class="hl opt">=====</span>&quot; <span class="hl opt">&lt;&lt;</span> endl<span class="hl opt">;</span>
+	<span class="hl opt">//</span> 定义二维点对象
+	Point2D p2d_1<span class="hl opt">(</span><span class="hl num">1.0</span><span class="hl opt">,</span> <span class="hl num">2.0</span><span class="hl opt">);</span>
+	Point2D p2d_2<span class="hl opt">(</span><span class="hl num">4.0</span><span class="hl opt">,</span> <span class="hl num">6.0</span><span class="hl opt">);</span>
+
+	<span class="hl opt">//</span> 输出初始坐标
+	p2d_1<span class="hl opt">.</span>show<span class="hl opt">();</span>
+	p2d_2<span class="hl opt">.</span>show<span class="hl opt">();</span>
+
+	<span class="hl opt">//</span> 移动点坐标（链式调用）
+	cout <span class="hl opt">&lt;&lt;</span> &quot;<span class="hl esc">\n</span>移动p2d_1：dx<span class="hl opt">=</span><span class="hl num">2</span><span class="hl opt">,</span> dy<span class="hl opt">=</span><span class="hl num">3</span>&quot; <span class="hl opt">&lt;&lt;</span> endl<span class="hl opt">;</span>
+	p2d_1<span class="hl opt">.</span><span class="hl kwa">move</span><span class="hl opt">(</span><span class="hl num">2.0</span><span class="hl opt">,</span> <span class="hl num">3.0</span><span class="hl opt">).</span>show<span class="hl opt">();</span>
+
+	<span class="hl opt">//</span> 计算二维点距离
+	double dist_2d <span class="hl opt">=</span> distance<span class="hl opt">(</span>p2d_1<span class="hl opt">,</span> p2d_2<span class="hl opt">);</span>
+	cout <span class="hl opt">&lt;&lt;</span> &quot;p2d_1与p2d_2的距离：&quot; <span class="hl opt">&lt;&lt;</span> dist_2d <span class="hl opt">&lt;&lt;</span> endl<span class="hl opt">;</span>
+
+	cout <span class="hl opt">&lt;&lt;</span> &quot;<span class="hl esc">\n</span><span class="hl opt">=====</span> 三维点类测试 <span class="hl opt">=====</span>&quot; <span class="hl opt">&lt;&lt;</span> endl<span class="hl opt">;</span>
+	<span class="hl opt">//</span> 定义三维点对象
+	Point3D p3d_1<span class="hl opt">(</span><span class="hl num">1.0</span><span class="hl opt">,</span> <span class="hl num">2.0</span><span class="hl opt">,</span> <span class="hl num">3.0</span><span class="hl opt">);</span>
+	Point3D p3d_2<span class="hl opt">(</span><span class="hl num">4.0</span><span class="hl opt">,</span> <span class="hl num">6.0</span><span class="hl opt">,</span> <span class="hl num">8.0</span><span class="hl opt">);</span>
+
+	<span class="hl opt">//</span> 输出初始坐标
+	p3d_1<span class="hl opt">.</span>show<span class="hl opt">();</span>
+	p3d_2<span class="hl opt">.</span>show<span class="hl opt">();</span>
+
+	<span class="hl opt">//</span> 三维移动
+	cout <span class="hl opt">&lt;&lt;</span> &quot;<span class="hl esc">\n</span>移动p3d_1：dx<span class="hl opt">=</span><span class="hl num">2</span><span class="hl opt">,</span> dy<span class="hl opt">=</span><span class="hl num">3</span><span class="hl opt">,</span> dz<span class="hl opt">=</span><span class="hl num">4</span>&quot; <span class="hl opt">&lt;&lt;</span> endl<span class="hl opt">;</span>
+	p3d_1<span class="hl opt">.</span><span class="hl kwa">move</span><span class="hl opt">(</span><span class="hl num">2.0</span><span class="hl opt">,</span> <span class="hl num">3.0</span><span class="hl opt">,</span> <span class="hl num">4.0</span><span class="hl opt">).</span>show<span class="hl opt">();</span>
+
+	<span class="hl opt">//</span> 兼容二维移动
+	cout <span class="hl opt">&lt;&lt;</span> &quot;<span class="hl esc">\n</span>兼容二维移动p3d_1：dx<span class="hl opt">=</span><span class="hl num">1</span><span class="hl opt">,</span> dy<span class="hl opt">=</span><span class="hl num">1</span>&quot; <span class="hl opt">&lt;&lt;</span> endl<span class="hl opt">;</span>
+	p3d_1<span class="hl opt">.</span><span class="hl kwa">move</span><span class="hl opt">(</span><span class="hl num">1.0</span><span class="hl opt">,</span> <span class="hl num">1.0</span><span class="hl opt">).</span>show<span class="hl opt">();</span>
+
+	<span class="hl opt">//</span> 计算三维点距离
+	double dist_3d <span class="hl opt">=</span> distance<span class="hl opt">(</span>p3d_1<span class="hl opt">,</span> p3d_2<span class="hl opt">);</span>
+	cout <span class="hl opt">&lt;&lt;</span> &quot;p3d_1与p3d_2的距离：&quot; <span class="hl opt">&lt;&lt;</span> dist_3d <span class="hl opt">&lt;&lt;</span> endl<span class="hl opt">;</span>
+
+	cout <span class="hl opt">&lt;&lt;</span> &quot;<span class="hl esc">\n</span><span class="hl opt">=====</span> 程序结束，析构函数执行 <span class="hl opt">=====</span>&quot; <span class="hl opt">&lt;&lt;</span> endl<span class="hl opt">;</span>
+	return <span class="hl num">0</span><span class="hl opt">;</span>
+<span class="hl opt">}</span>
+</pre>
+</body>
+</html>
+<!--HTML generated by highlight 4.14, http://andre-simon.de/-->

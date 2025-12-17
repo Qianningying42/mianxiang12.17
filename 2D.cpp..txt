@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Source file</title>
+<link rel="stylesheet" type="text/css" href="highlight.css">
+</head>
+<body class="hl">
+<pre class="hl">#<span class="hl kwa">include</span> &quot;Point2D<span class="hl opt">.</span>h&quot;
+#<span class="hl kwa">include</span> <span class="hl opt">&lt;</span>iostream<span class="hl opt">&gt;</span>
+#<span class="hl kwa">include</span> <span class="hl opt">&lt;</span>cmath<span class="hl opt">&gt;  //</span> 平方根<span class="hl kwa">sqrt</span>
+
+<span class="hl kwa">using</span> namespace std<span class="hl opt">;</span>
+
+<span class="hl opt">//</span> 二维点类构造函数实现
+Point2D<span class="hl opt">::</span>Point2D<span class="hl opt">() :</span> x<span class="hl opt">(</span><span class="hl num">0.0</span><span class="hl opt">),</span> y<span class="hl opt">(</span><span class="hl num">0.0</span><span class="hl opt">) {</span>
+	cout <span class="hl opt">&lt;&lt;</span> &quot;Point2D 默认构造函数：<span class="hl opt">(</span>&quot; <span class="hl opt">&lt;&lt;</span> x <span class="hl opt">&lt;&lt;</span> &quot;<span class="hl opt">,</span> &quot; <span class="hl opt">&lt;&lt;</span> y <span class="hl opt">&lt;&lt;</span> &quot;<span class="hl opt">)</span>&quot; <span class="hl opt">&lt;&lt;</span> endl<span class="hl opt">;</span>
+<span class="hl opt">}</span>
+
+Point2D<span class="hl opt">::</span>Point2D<span class="hl opt">(</span>double x_val<span class="hl opt">,</span> double y_val<span class="hl opt">) :</span> x<span class="hl opt">(</span>x_val<span class="hl opt">),</span> y<span class="hl opt">(</span>y_val<span class="hl opt">) {</span>
+	cout <span class="hl opt">&lt;&lt;</span> &quot;Point2D 带参构造函数：<span class="hl opt">(</span>&quot; <span class="hl opt">&lt;&lt;</span> x <span class="hl opt">&lt;&lt;</span> &quot;<span class="hl opt">,</span> &quot; <span class="hl opt">&lt;&lt;</span> y <span class="hl opt">&lt;&lt;</span> &quot;<span class="hl opt">)</span>&quot; <span class="hl opt">&lt;&lt;</span> endl<span class="hl opt">;</span>
+<span class="hl opt">}</span>
+
+<span class="hl opt">//</span> 析构函数实现
+Point2D<span class="hl opt">::</span>~Point2D<span class="hl opt">() {</span>
+	cout <span class="hl opt">&lt;&lt;</span> &quot;Point2D 析构函数：释放点<span class="hl opt">(</span>&quot; <span class="hl opt">&lt;&lt;</span> x <span class="hl opt">&lt;&lt;</span> &quot;<span class="hl opt">,</span> &quot; <span class="hl opt">&lt;&lt;</span> y <span class="hl opt">&lt;&lt;</span> &quot;<span class="hl opt">)</span>空间&quot; <span class="hl opt">&lt;&lt;</span> endl<span class="hl opt">;</span>
+<span class="hl opt">}</span>
+
+<span class="hl opt">//</span> <span class="hl kwa">move</span>成员函数实现：修改坐标并返回自身引用
+Point2D<span class="hl opt">&amp;</span> Point2D<span class="hl opt">::</span><span class="hl kwa">move</span><span class="hl opt">(</span>double dx<span class="hl opt">,</span> double dy<span class="hl opt">) {</span>
+	x <span class="hl opt">+=</span> dx<span class="hl opt">;</span>
+	y <span class="hl opt">+=</span> dy<span class="hl opt">;</span>
+	return <span class="hl slc">*this;</span>
+<span class="hl opt">}</span>
+
+<span class="hl opt">//</span> show常成员函数实现：输出坐标（不可修改成员）
+void Point2D<span class="hl opt">::</span>show<span class="hl opt">()</span> const <span class="hl opt">{</span>
+	cout <span class="hl opt">&lt;&lt;</span> &quot;二维点坐标：<span class="hl opt">(</span>&quot; <span class="hl opt">&lt;&lt;</span> x <span class="hl opt">&lt;&lt;</span> &quot;<span class="hl opt">,</span> &quot; <span class="hl opt">&lt;&lt;</span> y <span class="hl opt">&lt;&lt;</span> &quot;<span class="hl opt">)</span>&quot; <span class="hl opt">&lt;&lt;</span> endl<span class="hl opt">;</span>
+<span class="hl opt">}</span>
+
+<span class="hl opt">//</span> 保护接口实现（给派生类用）
+double Point2D<span class="hl opt">::</span>getX<span class="hl opt">()</span> const <span class="hl opt">{</span> return x<span class="hl opt">; }</span>
+double Point2D<span class="hl opt">::</span>getY<span class="hl opt">()</span> const <span class="hl opt">{</span> return y<span class="hl opt">; }</span>
+void Point2D<span class="hl opt">::</span>setX<span class="hl opt">(</span>double x_val<span class="hl opt">) {</span> x <span class="hl opt">=</span> x_val<span class="hl opt">; }</span>
+void Point2D<span class="hl opt">::</span>setY<span class="hl opt">(</span>double y_val<span class="hl opt">) {</span> y <span class="hl opt">=</span> y_val<span class="hl opt">; }</span>
+
+<span class="hl opt">//</span> 友元函数实现：计算二维点欧式距离
+double distance<span class="hl opt">(</span>const Point2D<span class="hl opt">&amp;</span> p1<span class="hl opt">,</span> const Point2D<span class="hl opt">&amp;</span> p2<span class="hl opt">) {</span>
+	double dx <span class="hl opt">=</span> p2<span class="hl opt">.</span>x <span class="hl opt">-</span> p1<span class="hl opt">.</span>x<span class="hl opt">;</span>
+	double dy <span class="hl opt">=</span> p2<span class="hl opt">.</span>y <span class="hl opt">-</span> p1<span class="hl opt">.</span>y<span class="hl opt">;</span>
+	return <span class="hl kwa">sqrt</span><span class="hl opt">(</span>dx <span class="hl slc">* dx + dy * dy);</span>
+<span class="hl opt">}</span>
+</pre>
+</body>
+</html>
+<!--HTML generated by highlight 4.14, http://andre-simon.de/-->
